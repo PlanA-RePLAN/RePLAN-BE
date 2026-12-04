@@ -59,7 +59,7 @@ printf 'FIREBASE_SERVICE_ACCOUNT_JSON=%s\n' "$FIREBASE_SERVICE_ACCOUNT_JSON" >> 
 
 echo "SPRING_PROFILES_ACTIVE=prod" >> "$ENV_FILE"
 printf 'AWS_REGION=%s\n' "$REGION" >> "$ENV_FILE"
-# 인증서 만료 알림을 받을 메일 (nginx 컨테이너의 certbot이 사용). 공개 레포라 값은 SSM에 둔다.
+# Let's Encrypt 계정 연락처 메일 (nginx 컨테이너의 certbot이 사용). 공개 레포라 값은 SSM에 둔다.
 printf 'ALERT_EMAIL=%s\n' "$(get_param $PREFIX/ALERT_EMAIL)" >> "$ENV_FILE"
 
 # ── 이미지 pull & 기동 ──

@@ -16,7 +16,7 @@ GitHub Actions 배포는 백엔드 이미지만 새로 올리고 이 파일들�
 2. 워크플로가 Session Manager로 서버에서 `./deploy.sh <커밋 해시>`를 실행합니다.
 3. `deploy.sh`가 SSM 파라미터(`/replan/prod/*`)로 `.env`를 만들고 `docker compose up -d`를 실행한 뒤 `.env`를 지웁니다.
 
-`deploy.sh`가 읽는 SSM 파라미터 가운데 `ALERT_EMAIL`은 인증서 만료 알림을 받을 메일 주소입니다.
+`deploy.sh`가 읽는 SSM 파라미터 가운데 `ALERT_EMAIL`은 Let's Encrypt 계정에 등록하는 연락처 메일입니다. Let's Encrypt는 2025년 6월부터 만료 예고 메일을 보내지 않으므로, 이 값을 넣어도 자동 갱신이 실패했을 때 알림이 오지 않습니다. 만료를 미리 알려면 실제 사이트 인증서의 만료일을 따로 확인해야 합니다.
 
 ## HTTPS 인증서
 
