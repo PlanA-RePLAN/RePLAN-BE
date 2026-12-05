@@ -41,7 +41,7 @@ out/
 
 # application.yml
 src/main/resources/application-local.yaml
-docker-compose.yml
+/docker-compose.yml
 
 # 클로드 (rules, settings.json만 추적, 나머지는 무시)
 .claude/commands
